@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yellowhouse Lighting Co. | Christmas Lights &amp; Exterior Services in Lubbock, TX</title>
+<meta name="description" content="Christmas light installation and exterior lighting for Lubbock, Texas. Wind-rated mounting, full teardown included, no ladder for you. Free quotes.">
+<meta name="theme-color" content="#0d1526">
+
+<!-- DEPLOY STEP: replace with the live absolute URL before shipping -->
+<meta property="og:title" content="Yellowhouse Lighting Co. | Lubbock, TX">
+<meta property="og:description" content="Christmas light installation and exterior lighting for Lubbock, Texas. Wind-rated mounting, full teardown included, no ladder for you.">
+<meta property="og:image" content="https://yellowhouselighting.com/assets/hero-ending.jpg">
+<meta property="og:url" content="https://yellowhouselighting.com/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d1526'/%3E%3Cpath d='M32 14 L38 28 L52 28 L41 37 L45 51 L32 42 L19 51 L23 37 L12 28 L26 28 Z' fill='%23e3a53d'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --canvas:#0d1526;
+  --canvas-deep:#090e1a;
+  --panel:#162037;
+  --panel-2:#1c2846;
+  --accent:#e3a53d;
+  --accent-hover:#f2ba55;
+  --accent-muted:rgba(227,165,61,.26);
+  --holly:#b8433f;
+  --text-primary:#f7f2e7;
+  --text-secondary:#aab0c8;
+  --line:rgba(255,255,255,.1);
+  --line-strong:rgba(255,255,255,.2);
+  --ease:cubic-bezier(.22,.68,0,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --tshadow:0 1px 2px rgba(5,6,12,.95),0 3px 12px rgba(5,6,12,.8),0 10px 44px rgba(5,6,12,.75);
+  --display:'Fraunces',Georgia,serif;
+  --body:'Manrope',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--canvas);color:var(--text-primary);
+  font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0}
+p{margin:0}
+button{font-family:inherit}
+
+.skip-link{position:absolute;left:12px;top:-60px;background:var(--accent);color:#1a1206;padding:10px 16px;border-radius:8px;font-weight:700;z-index:1000;transition:top .25s var(--ease)}
+.skip-link:focus{top:12px}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+/* ============ FIXED BACKGROUND ENVIRONMENT ============ */
+.bg-env{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% -5%, rgba(227,165,61,.08), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 110%, rgba(184,67,63,.06), transparent 60%),
+    var(--canvas);
+  background-size:200% 200%,200% 200%,100% 100%;
+  animation:envdrift 70s ease-in-out infinite;
+}
+@keyframes envdrift{0%,100%{background-position:0% 0%,100% 100%,0 0}50%{background-position:20% 15%,80% 85%,0 0}}
+
+/* ============ NAV ============ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(20px,4vw,48px);backdrop-filter:blur(10px);background:rgba(13,21,38,.35);
+  border-bottom:1px solid transparent;transition:background .3s var(--ease-soft),border-color .3s var(--ease-soft)}
+.nav.scrolled{background:rgba(13,21,38,.82);border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:28px;height:28px;flex:none}
+.brand-word{font-family:var(--display);font-size:1.05rem;font-weight:600;color:var(--text-primary)}
+.brand-loc{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--text-secondary);display:block;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}
+.nav-links a{text-decoration:none;font-size:.88rem;color:var(--text-secondary);transition:color .2s var(--ease-soft)}
+.nav-links a:hover{color:var(--text-primary)}
+.nav-links a.hide-narrow{display:none}
+@media(min-width:860px){.nav-links a.hide-narrow{display:inline}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;
+  background:var(--accent);color:#1a1206;font-weight:700;font-size:.9rem;text-decoration:none;border:none;cursor:pointer;
+  white-space:nowrap;
+  transition:background .2s var(--ease-soft),transform .2s var(--ease-soft),box-shadow .2s var(--ease-soft);
+  box-shadow:0 4px 18px rgba(227,165,61,.25)}
+@media(max-width:480px){
+  .nav{padding:14px 16px}
+  .brand{gap:8px}
+  .brand svg{width:24px;height:24px}
+  .brand-word{font-size:.86rem}
+  .brand-loc{display:none}
+  .nav-links{gap:10px}
+  .nav .btn{padding:10px 14px;font-size:.78rem}
+}
+.btn:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 6px 24px rgba(227,165,61,.38)}
+.btn:active{transform:translateY(0)}
+.btn-ghost{background:transparent;color:var(--text-primary);border:1px solid var(--line-strong);box-shadow:none}
+.btn-ghost:hover{background:rgba(255,255,255,.06);border-color:var(--accent-muted)}
+@media(pointer:coarse){.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+
+/* ============ HERO SCRUB ============ */
+.hero-pin{position:relative;height:700vh}
+.hero-stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:var(--canvas)}
+.hero-media{position:absolute;inset:0}
+.hero-media video,.hero-media .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media video{opacity:0;transition:opacity .6s var(--ease-soft);will-change:transform;transform:translateZ(0)}
+.hero-stage.video-ready .hero-media video{opacity:1}
+.hero-media .poster{background-size:cover;background-position:center}
+
+.scrim{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 130% 90% at 50% 30%,rgba(9,13,24,0) 30%,rgba(9,13,24,.6) 100%)}
+
+.hero-content{position:absolute;inset:0}
+.band{position:absolute;left:50%;top:16%;transform:translateX(-50%);width:min(620px,88vw);text-align:center;
+  opacity:0;pointer-events:none}
+.band::before{content:"";position:absolute;inset:-14% -20%;pointer-events:none;z-index:-1;
+  opacity:calc(.3 + .7*var(--k,1));
+  background:radial-gradient(ellipse 78% 70% at 50% 50%,rgba(6,8,16,.68) 0%,rgba(6,8,16,.46) 46%,rgba(6,8,16,0) 76%)}
+.band h2,.band p{text-shadow:var(--tshadow)}
+.band h2{font-size:clamp(1.6rem,4vw,2.6rem);color:var(--text-primary)}
+.band p{margin-top:10px;font-size:clamp(.95rem,1.6vw,1.15rem);color:var(--text-secondary)}
+.band[data-settle="true"]{top:22%;width:min(680px,90vw)}
+.band .cta-row{margin-top:26px;opacity:var(--kb,0);transform:translateY(calc((1 - var(--kb,0))*10px));transition:opacity .2s linear}
+
+/* word/char split */
+.w{display:inline-block;white-space:pre}
+.c{display:inline-block}
+
+/* entrance: drift-down */
+.entrance-drift .c{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.6,1);opacity:var(--kc);
+  transform:translateY(calc((1 - var(--kc))*-22px))}
+
+/* entrance: word-punch */
+.entrance-punch .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*3,1);opacity:var(--kc);
+  transform:scale(calc(0.66 + 0.34*var(--kc)))}
+
+/* entrance: scatter */
+.entrance-scatter .c{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.6,1);opacity:var(--kc);
+  transform:translate(calc((1 - var(--kc))*var(--jx,0px)),calc((1 - var(--kc))*var(--jy,0px))) rotate(calc((1 - var(--kc))*var(--jr,0deg)))}
+
+/* entrance: blur-to-sharp */
+.entrance-blur .blur-copy{position:absolute;inset:0;filter:blur(9px);opacity:calc(1 - var(--k,0))}
+.entrance-blur .sharp-copy{opacity:var(--k,0)}
+.entrance-blur h2{position:relative}
+
+/* entrance: settle (word rise + staged subline/cta) */
+.entrance-settle .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.8,1);opacity:var(--kc);
+  transform:translateY(calc((1 - var(--kc))*16px))}
+.entrance-settle p{opacity:var(--ks,0);transition:opacity .15s linear}
+
+.scroll-cue{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);display:flex;flex-direction:column;
+  align-items:center;gap:8px;color:var(--text-secondary);opacity:var(--cue-op,1);transition:opacity .3s}
+.scroll-cue span{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase}
+.scroll-cue svg{width:16px;height:22px;animation:cuebob 2.2s ease-in-out infinite -1.1s}
+@keyframes cuebob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+.load-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;color:var(--accent);
+  opacity:var(--ring-op,0);transition:opacity .3s}
+.load-ring circle{transform-origin:24px 24px;transform:rotate(-90deg)}
+
+@media(max-height:560px){.scroll-cue{display:none}}
+
+/* ============ STATIC HERO (five gates) ============ */
+.static-hero{display:none;position:relative;height:100svh;min-height:560px;overflow:hidden}
+.static-hero .poster{position:absolute;inset:0;background-size:cover;background-position:center}
+.static-hero .scrim{background:radial-gradient(ellipse 140% 100% at 50% 20%,rgba(9,13,24,.15) 0%,rgba(9,13,24,.72) 100%)}
+.static-hero .band{position:relative;top:auto;left:auto;transform:none;margin:0 auto;padding-top:22vh;opacity:1}
+.static-hero .band::before{display:none}
+.static-hero .w,.static-hero .c{opacity:1;transform:none}
+
+@media(max-width:720px),
+(orientation:portrait) and (max-width:1024px),
+(orientation:portrait) and (pointer:coarse),
+(orientation:landscape) and (pointer:coarse) and (max-height:560px),
+(prefers-reduced-motion:reduce){
+  .hero-pin{display:none}
+  .static-hero{display:block}
+}
+
+/* ============ SECTIONS: shared ============ */
+main{position:relative;z-index:1}
+section{padding:clamp(64px,10vw,120px) clamp(20px,5vw,64px)}
+.wrap{max-width:1180px;margin:0 auto}
+.section-head{max-width:640px;margin-bottom:clamp(36px,5vw,56px)}
+.section-head h2{font-size:clamp(1.8rem,3.6vw,2.7rem);margin-top:10px}
+.section-head p{margin-top:14px;color:var(--text-secondary);font-size:1.05rem}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.stagger .reveal:nth-child(1){transition-delay:0s}
+.stagger .reveal:nth-child(2){transition-delay:.09s}
+.stagger .reveal:nth-child(3){transition-delay:.18s}
+.stagger .reveal:nth-child(4){transition-delay:.27s}
+.stagger.in .reveal{transition-delay:0s !important}
+
+/* signature: self-drawing light string divider */
+.string-divider{position:relative;height:64px;display:flex;align-items:center;justify-content:center;overflow:visible}
+.string-divider svg{width:min(900px,84vw);height:64px;overflow:visible}
+.string-divider path{fill:none;stroke:var(--accent-muted);stroke-width:2;stroke-linecap:round;
+  stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 1.6s var(--ease)}
+.string-divider.in path{stroke-dashoffset:0}
+.string-divider circle{opacity:0;transition:opacity .4s linear}
+.string-divider.in circle{opacity:1;animation:bulbflicker 4.5s ease-in-out infinite}
+.string-divider circle:nth-child(odd){animation-delay:-1.4s}
+.string-divider circle:nth-child(3n){animation-delay:-2.8s}
+@keyframes bulbflicker{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* ============ TRUST STRIP ============ */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px clamp(20px,5vw,64px)}
+.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;text-align:center}
+.trust-item{font-family:var(--mono);font-size:.78rem;letter-spacing:.03em;color:var(--text-secondary);
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.trust-item svg{width:16px;height:16px;color:var(--accent);flex:none}
+
+/* ============ HOW IT WORKS ============ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,40px)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--panel)}
+.step img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-soft)}
+.step:hover img{transform:scale(1.04)}
+.step-num{font-family:var(--mono);color:var(--accent);font-size:.8rem;letter-spacing:.1em;margin:20px 0 6px}
+.step h3{font-size:1.3rem}
+.step p{margin-top:10px;color:var(--text-secondary)}
+
+/* ============ SERVICES ============ */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.service-card{background:var(--panel);padding:clamp(24px,3vw,34px);position:relative}
+.service-card svg{width:34px;height:34px;color:var(--accent)}
+.service-card h3{margin-top:18px;font-size:1.2rem}
+.service-card p{margin-top:8px;color:var(--text-secondary);font-size:.95rem}
+
+/* ============ INTERACTIVE MOMENT ============ */
+.switch-section{text-align:center}
+.switch-panel{margin:0 auto;max-width:560px;border-radius:22px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));padding:clamp(32px,5vw,56px) clamp(20px,4vw,40px);
+  position:relative;overflow:hidden}
+.switch-house{width:100%;max-width:340px;margin:0 auto 28px;display:block}
+.switch-house .roofline{fill:none;stroke:#3a3550;stroke-width:3}
+.switch-house .body{fill:#1a2440}
+.switch-house .bulb{fill:#3a3550;transition:fill .05s linear}
+.switch-house .bulb.lit{fill:var(--accent)}
+.switch-house .glow{opacity:0;transition:opacity .3s var(--ease-soft)}
+.switch-house.on .glow{opacity:1}
+.switch-btn{width:88px;height:88px;border-radius:50%;border:2px solid var(--line-strong);background:var(--panel-2);
+  color:var(--accent);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  user-select:none;-webkit-user-select:none;touch-action:none;position:relative}
+.switch-btn svg{width:32px;height:32px;pointer-events:none}
+.switch-progress{position:absolute;inset:-4px;border-radius:50%}
+.switch-progress circle{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:264;transform:rotate(-90deg);transform-origin:50% 50%}
+.switch-hint{margin-top:18px;color:var(--text-secondary);font-size:.9rem}
+.switch-result{margin-top:14px;font-family:var(--display);font-style:italic;color:var(--accent);opacity:0;
+  transition:opacity .4s var(--ease-soft);min-height:1.4em}
+.switch-result.show{opacity:1}
+
+/* ============ FAQ ============ */
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;background:none;border:none;color:var(--text-primary);cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 4px;font-size:1.08rem;font-weight:600}
+.faq-q svg{flex:none;width:18px;height:18px;color:var(--accent);transition:transform .3s var(--ease-soft)}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s var(--ease-soft)}
+.faq-a p{padding:0 4px 22px;color:var(--text-secondary);max-width:65ch}
+
+/* ============ SERVICE AREA ============ */
+.area-wrap{display:flex;flex-wrap:wrap;gap:10px}
+.area-chip{font-family:var(--mono);font-size:.78rem;padding:9px 16px;border:1px solid var(--line-strong);
+  border-radius:999px;color:var(--text-secondary)}
+
+/* ============ CTA / FORM ============ */
+.cta-section{position:relative;border-radius:28px;margin:0 clamp(0px,2vw,0px);overflow:hidden;
+  background:linear-gradient(165deg,var(--panel) 0%,var(--canvas-deep) 100%);border:1px solid var(--line)}
+.cta-inner{padding:clamp(36px,6vw,64px)}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,56px)}
+@media(max-width:900px){.cta-grid{grid-template-columns:1fr}}
+.cta-copy h2{font-size:clamp(1.8rem,3.4vw,2.4rem)}
+.cta-copy p{margin-top:14px;color:var(--text-secondary)}
+.cta-list{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.cta-list li{list-style:none;display:flex;gap:10px;align-items:flex-start;color:var(--text-secondary);font-size:.94rem}
+.cta-list svg{width:16px;height:16px;color:var(--accent);flex:none;margin-top:3px}
+
+form.quote-form{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
+.field input,.field select,.field textarea{
+  background:rgba(255,255,255,.04);border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;
+  color:var(--text-primary);font-family:var(--body);font-size:.95rem;transition:border-color .2s,background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);background:rgba(255,255,255,.06)}
+.field textarea{resize:vertical;min-height:88px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.field-row{grid-template-columns:1fr}}
+.quote-form .btn{margin-top:6px;width:100%}
+.form-note{font-size:.78rem;color:var(--text-secondary);opacity:.8}
+.form-success{display:none;text-align:center;padding:30px 10px}
+.form-success.show{display:block}
+.form-success svg{width:40px;height:40px;color:var(--accent);margin:0 auto 14px}
+.form-success h3{font-size:1.3rem}
+.form-success p{margin-top:8px;color:var(--text-secondary)}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);padding:48px clamp(20px,5vw,64px) 36px}
+.footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;max-width:1180px;margin:0 auto}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand svg{width:24px;height:24px}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{text-decoration:none;color:var(--text-secondary);font-size:.9rem}
+.footer-links a:hover{color:var(--text-primary)}
+.footer-bottom{max-width:1180px;margin:28px auto 0;padding-top:20px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--text-secondary);font-size:.8rem}
+
+/* ============ REDUCED MOTION ============ */
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .string-divider path{stroke-dashoffset:0}
+  .string-divider circle{opacity:1}
+}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused !important}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="bg-env" aria-hidden="true"></div>
+
+<nav class="nav" id="siteNav">
+  <a href="#main" class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0d1526"/><path d="M32 14 L38 28 L52 28 L41 37 L45 51 L32 42 L19 51 L23 37 L12 28 L26 28 Z" fill="#e3a53d"/></svg>
+    <span><span class="brand-word">Yellowhouse Lighting Co.</span><span class="brand-loc">LUBBOCK, TX</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#how" class="hide-narrow">How it works</a>
+    <a href="#services" class="hide-narrow">Services</a>
+    <a href="#faq" class="hide-narrow">FAQ</a>
+    <a href="#quote" class="btn">Get Free Quote</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HERO (scrub) ============ -->
+<div class="hero-pin" id="heroPin">
+  <div class="hero-stage" id="heroStage">
+    <div class="hero-media">
+      <div class="poster" id="heroPosterLayer" aria-hidden="true"></div>
+      <video id="heroVideo" muted playsinline aria-hidden="true" tabindex="-1" preload="none"></video>
+    </div>
+    <div class="scrim" aria-hidden="true"></div>
+    <svg class="load-ring" id="loadRing" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/>
+    </svg>
+
+    <div class="hero-content" id="heroContent">
+      <div class="band entrance-drift" data-start="0.00" data-end="0.16" data-first="true">
+        <h2 class="js-split">Lubbock, Texas. Every evening still turns gold before it goes dark.</h2>
+      </div>
+      <div class="band entrance-punch" data-start="0.19" data-end="0.37">
+        <h2 class="js-split">Yellowhouse Lighting Co. makes sure the show doesn't stop there.</h2>
+      </div>
+      <div class="band entrance-scatter" data-start="0.40" data-end="0.59">
+        <h2 class="js-split">No ladder for you. No wind-blown strands halfway through December.</h2>
+      </div>
+      <div class="band entrance-blur" data-start="0.62" data-end="0.80">
+        <div class="blur-copy" aria-hidden="true"><h2>We hang it, we plug it in. When the season ends, we come take it all down.</h2></div>
+        <h2 class="sharp-copy">We hang it, we plug it in. When the season ends, we come take it all down.</h2>
+      </div>
+      <div class="band entrance-settle" data-start="0.83" data-end="1.00" data-settle="true">
+        <h2 class="js-split">Your home, lit for the season.</h2>
+        <p>Lubbock's Christmas lighting and exterior service, built for West Texas wind.</p>
+        <div class="cta-row"><a href="#quote" class="btn">Get Your Free Quote</a></div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+      <span>Scroll</span>
+      <svg viewBox="0 0 16 22" fill="none"><path d="M8 1v18M2 13l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STATIC HERO (phones / reduced motion) ============ -->
+<div class="static-hero" id="staticHero">
+  <div class="poster" id="staticPosterLayer"></div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="band" data-settle="true">
+    <h2>Your home, lit for the season.</h2>
+    <p>Lubbock's Christmas lighting and exterior service, built for West Texas wind. No ladder, no hassle, we handle takedown too.</p>
+    <div class="cta-row" style="opacity:1"><a href="#quote" class="btn">Get Your Free Quote</a></div>
+  </div>
+</div>
+
+<!-- ============ TRUST STRIP ============ -->
+<div class="trust reveal">
+  <div class="wrap">
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8 5v13H4V8l8-5z" stroke="currentColor" stroke-width="1.8"/></svg>Locally owned, right here in Lubbock</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Free quote, no pressure</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v20M4 9l8-6 8 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Wind-rated mounting</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Full teardown included</div>
+  </div>
+</div>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">How it works</span>
+      <h2>Three steps, and you never touch a ladder.</h2>
+      <p>We handle the whole season, start to finish. Here's what that actually looks like.</p>
+    </div>
+    <div class="steps stagger">
+      <div class="step reveal">
+        <figure><img src="assets/step-quote.jpg" alt="A notepad on a porch railing at dusk, a lit home glowing softly in the background" loading="lazy" width="1920" height="1440"></figure>
+        <div class="step-num">01</div>
+        <h3>Get your free quote</h3>
+        <p>Tell us about your home and what you're picturing. We'll give you an honest price before anything goes on the roof.</p>
+      </div>
+      <div class="step reveal">
+        <figure><img src="assets/step-install.jpg" alt="A gloved hand clipping a strand of warm string lights onto a roofline at dusk" loading="lazy" width="1920" height="1440"></figure>
+        <div class="step-num">02</div>
+        <h3>We design it and hang it</h3>
+        <p>Commercial grade lights, mounted with wind-rated clips, hung by someone who's done this before. You stay on the ground.</p>
+      </div>
+      <div class="step reveal">
+        <figure><img src="assets/step-teardown.jpg" alt="A neatly coiled strand of warm lights in an open storage tote on a porch" loading="lazy" width="1920" height="1440"></figure>
+        <div class="step-num">03</div>
+        <h3>We take it all down</h3>
+        <p>When the season's over, we come back, take everything down, and haul it away. Storage available if you'd rather not see a light strand until next November.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="string-divider reveal" aria-hidden="true">
+  <svg viewBox="0 0 900 64" preserveAspectRatio="none">
+    <path d="M0 12 Q 112 56 225 12 T 450 12 T 675 12 T 900 12" />
+    <g fill="#e3a53d">
+      <circle cx="30" cy="17" r="4"/><circle cx="115" cy="42" r="4"/><circle cx="225" cy="12" r="4"/>
+      <circle cx="335" cy="42" r="4"/><circle cx="450" cy="12" r="4"/><circle cx="560" cy="42" r="4"/>
+      <circle cx="675" cy="12" r="4"/><circle cx="785" cy="42" r="4"/><circle cx="870" cy="17" r="4"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Services</span>
+      <h2>Christmas lighting and exterior work for Lubbock homes.</h2>
+      <p>One crew, one visit, everything handled.</p>
+    </div>
+    <div class="services-grid stagger">
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 8h16M4 8l2 12h12l2-12" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="12" cy="8" r="1.6" fill="currentColor"/><circle cx="16" cy="8" r="1.6" fill="currentColor"/></svg>
+        <h3>Christmas Light Installation</h3>
+        <p>Rooflines, gables, trees, and everything in between, hung clean and even.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/></svg>
+        <h3>Custom Design</h3>
+        <p>Warm white, classic multicolor, or a look built around your home. We'll help you pick.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h13a3 3 0 100-6M3 18h9a3 3 0 100 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Wind-Safe Mounting</h3>
+        <p>Clipped, not stapled. Built to hold through a real West Texas front.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="9" width="16" height="11" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M4 9l2-5h12l2 5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 13h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Takedown &amp; Storage</h3>
+        <p>We come back after the season and take it all down. Storage available so it's ready to go next year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE MOMENT ============ -->
+<section class="switch-section">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="kicker">See it happen</span>
+      <h2>This is the moment we're going for.</h2>
+      <p style="margin-left:auto;margin-right:auto">Press and hold the switch.</p>
+    </div>
+    <div class="switch-panel reveal">
+      <svg class="switch-house" id="switchHouse" viewBox="0 0 340 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="houseGlow" cx="50%" cy="55%" r="60%">
+            <stop offset="0%" stop-color="#e3a53d" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#e3a53d" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="glow" cx="170" cy="110" rx="150" ry="90" fill="url(#houseGlow)"/>
+        <path class="body" d="M60 190V110L170 40l110 70v80z"/>
+        <path class="roofline" d="M50 112L170 36l120 76"/>
+        <g class="bulbs">
+          <circle class="bulb" cx="70" cy="106" r="5"/><circle class="bulb" cx="95" cy="90" r="5"/>
+          <circle class="bulb" cx="120" cy="74" r="5"/><circle class="bulb" cx="145" cy="58" r="5"/>
+          <circle class="bulb" cx="170" cy="42" r="5"/><circle class="bulb" cx="195" cy="58" r="5"/>
+          <circle class="bulb" cx="220" cy="74" r="5"/><circle class="bulb" cx="245" cy="90" r="5"/>
+          <circle class="bulb" cx="270" cy="106" r="5"/>
+        </g>
+        <rect class="body" x="150" y="140" width="40" height="50" fill="#12192e"/>
+      </svg>
+      <button class="switch-btn" id="switchBtn" aria-label="Press and hold to light up the house">
+        <svg class="switch-progress" viewBox="0 0 92 92"><circle id="switchProgressCircle" cx="46" cy="46" r="42"/></svg>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2v10M6 7a7 7 0 105.5-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <p class="switch-hint">Hold to light it up. Let go, and it fades back down, just like the real thing waiting for one call.</p>
+      <p class="switch-result" id="switchResult">That's the part your neighbors will slow down for.</p>
+    </div>
+  </div>
+</section>
+
+<div class="string-divider reveal" aria-hidden="true">
+  <svg viewBox="0 0 900 64" preserveAspectRatio="none">
+    <path d="M0 42 Q 112 -2 225 42 T 450 42 T 675 42 T 900 42" />
+    <g fill="#e3a53d">
+      <circle cx="30" cy="37" r="4"/><circle cx="115" cy="12" r="4"/><circle cx="225" cy="42" r="4"/>
+      <circle cx="335" cy="12" r="4"/><circle cx="450" cy="42" r="4"/><circle cx="560" cy="12" r="4"/>
+      <circle cx="675" cy="42" r="4"/><circle cx="785" cy="12" r="4"/><circle cx="870" cy="37" r="4"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Questions</span>
+      <h2>What people usually ask before booking.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Is professional installation actually worth it over doing it myself?<svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-a"><p>A typical DIY setup takes a full weekend, a ladder, and a few trips to the hardware store. We show up once and hang everything properly, and you never leave the ground. Most people call it worth it after the first cold, windy Saturday they don't spend up on a roof.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">What happens if a bulb burns out in the middle of December?<svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-a"><p>We use commercial grade lights built to handle a whole season, and if anything fails while it's up, we come fix it. That's part of the job, not an upcharge.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Lubbock wind is no joke. Will my lights actually stay up?<svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-a"><p>That's exactly what we build for. Every strand gets mounted with wind-rated clips, not staples or tape, so a normal West Texas gust doesn't take your roofline down with it.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Do I need my own lights, or do you provide them?<svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-a"><p>We bring commercial grade lights in your choice of colors. If you already own lights you love, we're happy to hang those instead. Just let us know when you request your quote.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">How far ahead should I book?<svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-a"><p>Early November is the sweet spot. We install on a first booked, first scheduled basis, and the closer to Thanksgiving you get, the fewer good dates are left.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">What happens after the season is over?<svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-a"><p>We come back, take everything down, and haul it away. No ladder, no tangled bins in your garage until next year, unless you'd rather we store them for you.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE AREA ============ -->
+<section id="area">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Service area</span>
+      <h2>Lubbock and the towns around it.</h2>
+      <p>Not sure if you're in range? Ask us, chances are we cover it.</p>
+    </div>
+    <div class="area-wrap reveal">
+      <span class="area-chip">Lubbock</span><span class="area-chip">Wolfforth</span><span class="area-chip">Shallowater</span>
+      <span class="area-chip">Slaton</span><span class="area-chip">Idalou</span><span class="area-chip">Ransom Canyon</span>
+      <span class="area-chip">Lakeridge</span><span class="area-chip">South Plains</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / FORM ============ -->
+<section id="quote">
+  <div class="wrap">
+    <div class="cta-section reveal">
+      <div class="cta-inner">
+        <div class="cta-grid">
+          <div class="cta-copy">
+            <span class="kicker">Get started</span>
+            <h2>Ready to see your house lit up?</h2>
+            <p>Tell us a little about your home. We'll get back to you with a free quote, usually within a day.</p>
+            <ul class="cta-list">
+              <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No obligation, no pressure</li>
+              <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Honest pricing before we start</li>
+              <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>We handle takedown too</li>
+            </ul>
+          </div>
+          <div>
+            <form class="quote-form" id="quoteForm" action="https://formspree.io/f/mkjwpkzk" method="POST">
+              <div class="field-row">
+                <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
+                <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
+              </div>
+              <div class="field"><label for="f-address">Address or neighborhood</label><input id="f-address" name="address" type="text" required autocomplete="street-address"></div>
+              <div class="field">
+                <label for="f-package">What are you picturing?</label>
+                <select id="f-package" name="package">
+                  <option>Just the roofline</option>
+                  <option>Roofline + trees</option>
+                  <option>Full custom design</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="field"><label for="f-message">Anything else? (optional)</label><textarea id="f-message" name="message"></textarea></div>
+              <button type="submit" class="btn">Send My Free Quote Request</button>
+              <p class="form-note">This goes straight to Yellowhouse Lighting Co. We'll follow up by phone or text.</p>
+            </form>
+            <div class="form-success" id="formSuccess">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h3>Got it.</h3>
+              <p>We'll be in touch soon to talk through your quote.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <a href="#main" class="footer-brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0d1526"/><path d="M32 14 L38 28 L52 28 L41 37 L45 51 L32 42 L19 51 L23 37 L12 28 L26 28 Z" fill="#e3a53d"/></svg>
+      <span class="brand-word">Yellowhouse Lighting Co.</span>
+    </a>
+    <div class="footer-links">
+      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#faq">FAQ</a>
+      <a href="#area">Service area</a>
+      <a href="mailto:keeganfischer1@gmail.com">Email us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Yellowhouse Lighting Co. Lubbock, Texas.</span>
+    <span>Christmas lights &amp; exterior services</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ NAV SCROLL STATE ============ */
+var nav = document.getElementById('siteNav');
+function onNavScroll(){ nav.classList.toggle('scrolled', window.scrollY > 40); }
+addEventListener('scroll', onNavScroll, {passive:true});
+onNavScroll();
+
+/* ============ SMOOTH ANCHOR FOR NAV LINKS TO SKIP HERO OFFSET ============ */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if(!el || id === 'main') return;
+    e.preventDefault();
+    el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  });
+});
+
+/* ============ SEEDED RNG FOR TEXT SPLIT ============ */
+function rng(seed){ var s = seed >>> 0; return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+function splitText(el, seedBase){
+  var text = el.textContent;
+  var words = text.split(' ');
+  el.setAttribute('aria-hidden','true');
+  var srOnly = document.createElement('span');
+  srOnly.className = 'sr-only';
+  srOnly.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)';
+  srOnly.textContent = text;
+  var r = rng(seedBase);
+  el.textContent = '';
+  words.forEach(function(word, wi){
+    var w = document.createElement('span');
+    w.className = 'w';
+    word.split('').forEach(function(ch){
+      var c = document.createElement('span');
+      c.className = 'c';
+      c.textContent = ch;
+      c.style.setProperty('--jx', (r()*46-23).toFixed(1)+'px');
+      c.style.setProperty('--jy', (r()*46-23).toFixed(1)+'px');
+      c.style.setProperty('--jr', (r()*50-25).toFixed(1)+'deg');
+      c.style.setProperty('--th', (r()*0.5).toFixed(3));
+      w.appendChild(c);
+    });
+    w.style.setProperty('--th', (wi/words.length*0.6 + r()*0.08).toFixed(3));
+    el.appendChild(w);
+    if(wi < words.length-1) el.appendChild(document.createTextNode(' '));
+  });
+  el.parentNode.insertBefore(srOnly, el);
+}
+document.querySelectorAll('.js-split').forEach(function(el, i){ splitText(el, 1000 + i*97); });
+
+/* ============ HERO SCRUB ENGINE ============ */
+var heroPin = document.getElementById('heroPin');
+var heroStage = document.getElementById('heroStage');
+var video = document.getElementById('heroVideo');
+var posterLayer = document.getElementById('heroPosterLayer');
+var staticPosterLayer = document.getElementById('staticPosterLayer');
+var loadRing = document.getElementById('loadRing');
+var scrollCue = document.getElementById('scrollCue');
+var bands = Array.prototype.slice.call(document.querySelectorAll('.hero-content .band'));
+
+posterLayer.style.backgroundImage = "url('assets/hero-poster.jpg')";
+staticPosterLayer.style.backgroundImage = "url('assets/hero-ending.jpg')";
+
+var target = 0, shown = 0, rafId = null, lastTick = 0;
+var heroOnScreen = false;
+var loadK = 0, loadStart = null, loadRafId = null;
+var seekBusy = false, pendingTime = null;
+var videoLoaded = false, videoFailed = false;
+
+function heroProgress(){
+  var rect = heroPin.getBoundingClientRect();
+  var total = heroPin.offsetHeight - innerHeight;
+  if(total <= 0) return 1;
+  var p = (-rect.top) / total;
+  return Math.min(1, Math.max(0, p));
+}
+
+function requestSeek(t){
+  if(!video.duration) return;
+  if(seekBusy){ pendingTime = t; return; }
+  seekBusy = true;
+  try{ video.currentTime = t; } catch(e){ seekBusy = false; }
+}
+video.addEventListener('seeked', function(){
+  seekBusy = false;
+  if(pendingTime !== null){ var t = pendingTime; pendingTime = null; requestSeek(t); }
+});
+video.addEventListener('error', function(){ seekBusy = false; pendingTime = null; failVideo(); });
+
+var smoothstep = function(p,e0,e1){ var t = Math.min(1, Math.max(0,(p-e0)/(e1-e0))); return t*t*(3-2*t); };
+
+var bandCache = bands.map(function(){ return {op:-1, k:-1, ks:-1, kb:-1}; });
+
+function updateCaptions(p){
+  bands.forEach(function(band, i){
+    var a = parseFloat(band.dataset.start), b = parseFloat(band.dataset.end);
+    var f = Math.min(0.02, (b-a)/3);
+    var isFirst = band.dataset.first === 'true';
+    var isSettle = band.dataset.settle === 'true';
+    var op = isFirst
+      ? (1 - smoothstep(p, b-f, b))
+      : isSettle
+        ? smoothstep(p, a, a+f)
+        : smoothstep(p, a, a+f) * (1 - smoothstep(p, b-f, b));
+    var ramp = Math.min(0.025, (b-a)*0.35);
+    var k = Math.min(1, Math.max(0, (p - a) / ramp));
+    if(isFirst) k = Math.max(k, loadK);
+    var cache = bandCache[i];
+    if(Math.abs(cache.op - op) > 0.008){ band.style.opacity = op; cache.op = op; }
+    if(Math.abs(cache.k - k) > 0.008){ band.style.setProperty('--k', k.toFixed(3)); cache.k = k; }
+    if(isSettle){
+      var bp = Math.min(1, Math.max(0, (p - a) / (b - a)));
+      var ks = Math.min(1, Math.max(0, (bp - 0.5)*3.2));
+      var kb = Math.min(1, Math.max(0, (bp - 0.68)*3.6));
+      if(Math.abs(cache.ks - ks) > 0.008){ band.style.setProperty('--ks', ks.toFixed(3)); cache.ks = ks; }
+      if(Math.abs(cache.kb - kb) > 0.008){ band.style.setProperty('--kb', kb.toFixed(3)); cache.kb = kb; }
+    }
+  });
+  var cueOp = p > 0.05 ? 0 : 1;
+  scrollCue.style.setProperty('--cue-op', cueOp);
+}
+
+function tick(now){
+  var dt = Math.min(100, now - (lastTick || now));
+  lastTick = now;
+  var k = 0.16;
+  shown += (target - shown) * (1 - Math.pow(1-k, dt/16.667));
+  if(Math.abs(target - shown) < 0.0005){ shown = target; rafId = null; lastTick = 0; }
+  else { rafId = requestAnimationFrame(tick); }
+  if(video.duration) requestSeek(shown * video.duration);
+  updateCaptions(shown);
+}
+
+function onScroll(){
+  target = heroProgress();
+  if(rafId === null && heroOnScreen) rafId = requestAnimationFrame(tick);
+}
+
+function driveLoad(now){
+  if(loadStart === null) loadStart = now;
+  var t = Math.min(1, (now - loadStart) / 900);
+  loadK = t*t*(3-2*t);
+  updateCaptions(shown);
+  if(t < 1) loadRafId = requestAnimationFrame(driveLoad);
+  else loadRafId = null;
+}
+
+new IntersectionObserver(function(entries){
+  heroOnScreen = entries[0].isIntersecting;
+  if(heroOnScreen && rafId === null) rafId = requestAnimationFrame(tick);
+}, {threshold:0}).observe(heroPin);
+
+function failVideo(){
+  videoFailed = true;
+  loadRing.style.setProperty('--ring-op', 0);
+  heroStage.classList.remove('video-ready');
+}
+
+function loadHeroBlob(){
+  if(videoLoaded || videoFailed) return;
+  fetch('assets/hero-scrub.mp4')
+    .then(function(res){ if(!res.ok) throw new Error('bad response'); return res.blob(); })
+    .then(function(blob){
+      videoLoaded = true;
+      video.src = URL.createObjectURL(blob);
+      video.load();
+      video.addEventListener('canplay', function(){
+        requestSeek(heroProgress() * video.duration);
+        heroStage.classList.add('video-ready');
+      }, {once:true});
+    })
+    .catch(failVideo);
+}
+
+/* ============ STATIC-HERO GATES (live, both directions) ============ */
+var GATES = [
+  '(max-width: 720px)',
+  '(orientation: portrait) and (max-width: 1024px)',
+  '(orientation: portrait) and (pointer: coarse)',
+  '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
+  '(prefers-reduced-motion: reduce)'
+];
+var scrubOn = false;
+function enableScrub(){
+  if(scrubOn) return; scrubOn = true;
+  loadHeroBlob();
+  addEventListener('scroll', onScroll, {passive:true});
+  bandCache.forEach(function(c){ c.op=-1; c.k=-1; c.ks=-1; c.kb=-1; });
+  updateCaptions(heroProgress());
+  onScroll();
+  if(loadStart === null) loadRafId = requestAnimationFrame(driveLoad);
+}
+function disableScrub(){
+  if(!scrubOn) return; scrubOn = false;
+  removeEventListener('scroll', onScroll);
+  if(rafId !== null){ cancelAnimationFrame(rafId); rafId = null; }
+}
+function applyHeroMode(){
+  if(GATES.some(function(q){ return matchMedia(q).matches; })) disableScrub();
+  else enableScrub();
+}
+var MQLS = GATES.map(function(q){ return matchMedia(q); });
+MQLS.forEach(function(m){ m.addEventListener('change', applyHeroMode); });
+applyHeroMode();
+
+/* ============ BELOW-FOLD ENTRANCES ============ */
+var revealObserver = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){ entry.target.classList.add('in'); revealObserver.unobserve(entry.target); }
+  });
+}, {threshold:0.16});
+document.querySelectorAll('.reveal, .string-divider').forEach(function(el){ revealObserver.observe(el); });
+
+/* ============ PAUSE OFFSCREEN / HIDDEN-TAB ANIMATIONS ============ */
+document.addEventListener('visibilitychange', function(){
+  document.body.classList.toggle('paused', document.hidden);
+});
+
+/* ============ NAV SMOOTH SCROLL OFFSET (account for fixed nav) ============ */
+
+/* ============ FAQ ACCORDION ============ */
+document.querySelectorAll('.faq-item').forEach(function(item){
+  var btn = item.querySelector('.faq-q');
+  var panel = item.querySelector('.faq-a');
+  btn.addEventListener('click', function(){
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(other){
+      if(other !== item){ other.classList.remove('open'); other.querySelector('.faq-q').setAttribute('aria-expanded','false'); other.querySelector('.faq-a').style.maxHeight = null; }
+    });
+    if(isOpen){
+      item.classList.remove('open'); btn.setAttribute('aria-expanded','false'); panel.style.maxHeight = null;
+    } else {
+      item.classList.add('open'); btn.setAttribute('aria-expanded','true'); panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+  });
+});
+
+/* ============ INTERACTIVE MOMENT: PRESS AND HOLD SWITCH ============ */
+var switchBtn = document.getElementById('switchBtn');
+var switchHouse = document.getElementById('switchHouse');
+var switchResult = document.getElementById('switchResult');
+var progressCircle = document.getElementById('switchProgressCircle');
+var bulbs = Array.prototype.slice.call(switchHouse.querySelectorAll('.bulb'));
+var CIRC = 264;
+progressCircle.style.strokeDasharray = CIRC;
+progressCircle.style.strokeDashoffset = CIRC;
+
+var holdProgress = 0, holding = false, switchRaf = null;
+var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function paintSwitch(){
+  progressCircle.style.strokeDashoffset = CIRC * (1 - holdProgress);
+  var litCount = Math.round(holdProgress * bulbs.length);
+  bulbs.forEach(function(b, i){ b.classList.toggle('lit', i < litCount); });
+  switchHouse.classList.toggle('on', holdProgress > 0.15);
+  switchResult.classList.toggle('show', holdProgress >= 0.999);
+}
+
+function switchTick(){
+  var rate = holding ? 0.028 : -0.05;
+  holdProgress = Math.min(1, Math.max(0, holdProgress + rate));
+  paintSwitch();
+  if((holding && holdProgress < 1) || (!holding && holdProgress > 0)){
+    switchRaf = requestAnimationFrame(switchTick);
+  } else {
+    switchRaf = null;
+  }
+}
+function startHold(e){
+  e.preventDefault();
+  if(reducedMotion){ holdProgress = 1; paintSwitch(); return; }
+  holding = true;
+  if(!switchRaf) switchRaf = requestAnimationFrame(switchTick);
+}
+function endHold(){
+  if(reducedMotion) return;
+  holding = false;
+  if(!switchRaf) switchRaf = requestAnimationFrame(switchTick);
+}
+switchBtn.addEventListener('pointerdown', startHold);
+switchBtn.addEventListener('pointerup', endHold);
+switchBtn.addEventListener('pointerleave', endHold);
+switchBtn.addEventListener('pointercancel', endHold);
+switchBtn.addEventListener('keydown', function(e){ if(e.key===' '||e.key==='Enter'){ startHold(e); } });
+switchBtn.addEventListener('keyup', function(e){ if(e.key===' '||e.key==='Enter'){ endHold(); } });
+if(reducedMotion){ holdProgress = 1; paintSwitch(); }
+
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function(e){
+  reducedMotion = e.matches;
+  if(reducedMotion){ holdProgress = 1; paintSwitch(); }
+});
+
+/* ============ QUOTE FORM (Formspree) ============ */
+var quoteForm = document.getElementById('quoteForm');
+var formSuccess = document.getElementById('formSuccess');
+quoteForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  var data = new FormData(quoteForm);
+  var submitBtn = quoteForm.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending...';
+  fetch(quoteForm.action, { method:'POST', body:data, headers:{'Accept':'application/json'} })
+    .then(function(res){
+      if(res.ok){
+        quoteForm.style.display = 'none';
+        formSuccess.classList.add('show');
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send My Free Quote Request';
+        alert('Something went wrong sending that. Mind trying again, or emailing us directly?');
+      }
+    })
+    .catch(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send My Free Quote Request';
+      alert('Something went wrong sending that. Mind trying again, or emailing us directly?');
+    });
+});
+
+})();
+</script>
+</body>
+</html>
